@@ -903,6 +903,8 @@
     "updateBody": "Recarga para usar la nueva compilación. Al recargar se limpian las cachés antiguas.",
     "updateBodyLive": "Recarga para usar la nueva compilación. Recargar cerrará el chat o el editor de mapas abiertos en esta ventana.",
     "updateReload": "Recargar",
-    "updateLater": "Más tarde"
+    "updateLater": "Más tarde",
+    "offlineDismiss": "Cerrar",
+    "offlineShowDetail": "Detalles"
   }
 }

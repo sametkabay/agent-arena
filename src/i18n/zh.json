@@ -903,6 +903,8 @@
     "updateBody": "重新加载以使用新构建。重新加载时会清除旧缓存。",
     "updateBodyLive": "重新加载以使用新构建。重新加载会关闭此窗口中打开的聊天或地图编辑器。",
     "updateReload": "重新加载",
-    "updateLater": "稍后"
+    "updateLater": "稍后",
+    "offlineDismiss": "关闭",
+    "offlineShowDetail": "详情"
   }
 }

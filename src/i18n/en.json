@@ -903,6 +903,8 @@
     "updateBody": "Reload to use the new build. Old caches are cleared when you reload.",
     "updateBodyLive": "Reload to use the new build. Reloading will close the open chat or map editor in this window.",
     "updateReload": "Reload",
-    "updateLater": "Later"
+    "updateLater": "Later",
+    "offlineDismiss": "Dismiss",
+    "offlineShowDetail": "Details"
   }
 }

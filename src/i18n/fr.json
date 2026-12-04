@@ -903,6 +903,8 @@
     "updateBody": "Rechargez pour utiliser la nouvelle build. Les anciens caches sont effacés au rechargement.",
     "updateBodyLive": "Rechargez pour utiliser la nouvelle build. Recharger fermera le chat ou l'éditeur de carte ouverts dans cette fenêtre.",
     "updateReload": "Recharger",
-    "updateLater": "Plus tard"
+    "updateLater": "Plus tard",
+    "offlineDismiss": "Fermer",
+    "offlineShowDetail": "Détails"
   }
 }

@@ -903,6 +903,8 @@
     "updateBody": "新しいビルドを使うには再読み込みしてください。再読み込みで古いキャッシュは消えます。",
     "updateBodyLive": "新しいビルドを使うには再読み込みしてください。再読み込みすると、このウィンドウの開いているチャットやマップエディタが閉じます。",
     "updateReload": "再読み込み",
-    "updateLater": "あとで"
+    "updateLater": "あとで",
+    "offlineDismiss": "閉じる",
+    "offlineShowDetail": "詳細"
   }
 }

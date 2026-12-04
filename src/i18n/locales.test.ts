@@ -169,6 +169,8 @@ const REQUIRED_KEYS = [
   "pwa.updateBodyLive",
   "pwa.updateReload",
   "pwa.updateLater",
+  "pwa.offlineDismiss",
+  "pwa.offlineShowDetail",
   "storage.quotaExceeded",
   "storage.unavailable",
   "storage.writeFailed",
@@ -285,7 +287,7 @@ function placeholders(value: string): string[] {
 
 describe("onboarding locale keys", () => {
   it("lists exactly the required keys", () => {
-    expect(REQUIRED_KEYS).toHaveLength(261);
+    expect(REQUIRED_KEYS).toHaveLength(263);
   });
 
   it("includes every configured language with matching placeholders", () => {

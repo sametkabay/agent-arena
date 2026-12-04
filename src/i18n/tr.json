@@ -903,6 +903,8 @@
     "updateBody": "Yeni derlemeyi kullanmak için yenile. Yenileyince eski önbellekler temizlenir.",
     "updateBodyLive": "Yeni derlemeyi kullanmak için yenile. Yenilemek bu penceredeki açık sohbeti veya harita düzenleyiciyi kapatır.",
     "updateReload": "Yenile",
-    "updateLater": "Sonra"
+    "updateLater": "Sonra",
+    "offlineDismiss": "Kapat",
+    "offlineShowDetail": "Ayrıntı"
   }
 }

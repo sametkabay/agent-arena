@@ -903,6 +903,8 @@
     "updateBody": "새 빌드를 쓰려면 새로고침하세요. 새로고침하면 이전 캐시가 지워집니다.",
     "updateBodyLive": "새 빌드를 쓰려면 새로고침하세요. 새로고침하면 이 창에서 열린 채팅이나 맵 편집기가 닫힙니다.",
     "updateReload": "새로고침",
-    "updateLater": "나중에"
+    "updateLater": "나중에",
+    "offlineDismiss": "닫기",
+    "offlineShowDetail": "자세히"
   }
 }

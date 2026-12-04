@@ -903,6 +903,8 @@
     "updateBody": "Neu laden, um den neuen Build zu nutzen. Alte Caches werden beim Neu laden geleert.",
     "updateBodyLive": "Neu laden, um den neuen Build zu nutzen. Neu laden schließt den offenen Chat oder Karteneditor in diesem Fenster.",
     "updateReload": "Neu laden",
-    "updateLater": "Später"
+    "updateLater": "Später",
+    "offlineDismiss": "Schließen",
+    "offlineShowDetail": "Details"
   }
 }
