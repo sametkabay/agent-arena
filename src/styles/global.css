@@ -3677,9 +3677,11 @@ body.is-chat-panel-dragging .chat-popup__resize {
   }
   .hud .hud__settings {
     width: 32px;
+    height: 32px;
   }
   .hud .hud__star {
     min-width: 0;
+    height: 32px;
     gap: 3px;
     padding: 0 7px;
     font-size: 0.7rem;
