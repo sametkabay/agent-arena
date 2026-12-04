@@ -115,7 +115,7 @@
       "noAgents": "No agents with a model yet.",
       "conversationWaiting": "Agents are waiting — say something to keep the conversation going."
     },
-    "aiCallOffline": "You're offline. Model calls need the network (unless the provider runs on this device)."
+    "aiCallOffline": "You're offline. Model calls need the network."
   },
   "settings": {
     "title": "Settings",

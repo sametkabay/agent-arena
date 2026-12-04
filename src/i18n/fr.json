@@ -115,7 +115,7 @@
       "noAgents": "Aucun agent avec un modèle pour l’instant.",
       "conversationWaiting": "Les agents attendent — dis quelque chose pour continuer la conversation."
     },
-    "aiCallOffline": "Vous êtes hors ligne. Les appels au modèle nécessitent le réseau (sauf si le fournisseur tourne sur cet appareil)."
+    "aiCallOffline": "Vous êtes hors ligne. Les appels au modèle nécessitent le réseau."
   },
   "settings": {
     "title": "Réglages",

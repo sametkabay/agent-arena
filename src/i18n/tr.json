@@ -115,7 +115,7 @@
       "noAgents": "Modeli olan ajan yok.",
       "conversationWaiting": "Ajanlar bekliyor — sohbeti sürdürmek için bir şey yaz."
     },
-    "aiCallOffline": "Çevrimdışısın. Model çağrıları ağ ister (sağlayıcı bu cihazda değilse)."
+    "aiCallOffline": "Çevrimdışısın. Model çağrıları ağ ister."
   },
   "settings": {
     "title": "Ayarlar",

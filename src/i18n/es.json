@@ -115,7 +115,7 @@
       "noAgents": "Ningún agente tiene un modelo todavía.",
       "conversationWaiting": "Los agentes esperan — di algo para seguir la conversación."
     },
-    "aiCallOffline": "Estás sin conexión. Las llamadas al modelo necesitan red (salvo que el proveedor corra en este dispositivo)."
+    "aiCallOffline": "Estás sin conexión. Las llamadas al modelo necesitan red."
   },
   "settings": {
     "title": "Ajustes",

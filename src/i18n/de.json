@@ -115,7 +115,7 @@
       "noAgents": "Noch keine Agenten mit einem Modell.",
       "conversationWaiting": "Agenten warten — schreib etwas, um das Gespräch fortzusetzen."
     },
-    "aiCallOffline": "Du bist offline. Modellaufrufe brauchen das Netz (außer der Anbieter läuft auf diesem Gerät)."
+    "aiCallOffline": "Du bist offline. Modellaufrufe brauchen das Netz."
   },
   "settings": {
     "title": "Einstellungen",

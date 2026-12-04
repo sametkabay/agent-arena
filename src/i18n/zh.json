@@ -115,7 +115,7 @@
       "noAgents": "还没有已配置模型的智能体。",
       "conversationWaiting": "智能体在等待——说点什么继续对话。"
     },
-    "aiCallOffline": "你处于离线状态。模型调用需要网络（除非提供方在本机运行）。"
+    "aiCallOffline": "你处于离线状态。模型调用需要网络。"
   },
   "settings": {
     "title": "设置",
