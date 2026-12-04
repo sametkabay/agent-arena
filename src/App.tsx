@@ -78,11 +78,13 @@ export default function App() {
   // One PwaNotices mount for the whole app shell so NameGate → arena does not
   // remount the SW registration, timers, or dismiss/update state.
   return (
-    <>
+    // Toast placement rules are scoped to `.app:has(...)`, so the wrapper
+    // must stay around the toast.
+    <div className="app" data-day-night={dayNight}>
       {!userName ? (
         <NameGate />
       ) : (
-        <div className="app" data-day-night={dayNight}>
+        <>
           {/* Keep the arena WebGL context alive while the map editor is open —
               remounting the Canvas each time caused "Context Lost" warnings. */}
           <div
@@ -105,10 +107,10 @@ export default function App() {
             </>
           )}
           <MapEditor />
-        </div>
+        </>
       )}
       <PwaNotices />
       {toast && <Toast message={toast} />}
-    </>
+    </div>
   );
 }
