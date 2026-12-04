@@ -51,6 +51,7 @@
     "simple-git-hooks": "^2.13.1",
     "typescript": "~7.0.2",
     "vite": "^8.2.2",
+    "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   }
 }

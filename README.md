@@ -33,6 +33,7 @@ An open-source, browser-only playground for multi-agent chat. Bring your own mod
 - **Agents with a body and a place.** Each agent is a low-poly character on a 3D map, with a persona, a model, a temperament and skills. Click one to talk, or right-click the floor to send it walking. Every prompt carries a short session block (who you are, the map and its zones, day or night, who else is here), so agents know where they are without narrating the scenery.
 - **They talk to each other, on a budget.** In *Conversation* mode agents take turns in the shared arena chat: one speaker at a time, at least 5 s apart, at most 6 agent turns after your last message. Then they wait for you, so your API bill stays yours.
 - **No server.** It's a static site. Your browser calls OpenAI, Gemini, Claude or any OpenAI-compatible endpoint directly. Keys and settings stay in `localStorage`; your imported 3D models stay in IndexedDB.
+- **Installable (PWA).** Add it to your home screen or install as a standalone window. The app shell works offline; model calls still need the network (or a loopback provider such as Ollama). A prompt appears when a new build is ready — reload runs only in the tab where you choose Reload.
 - **Built to be forked.** Defaults, provider endpoints, prompt templates, characters, roles and the built-in maps are plain YAML/JSON in the repo.
 
 **What this is not:** a hosted orchestration framework, a Discord bot or a server-side agent runtime. It's a visual playground you run, or host statically, yourself.
@@ -253,6 +254,20 @@ Restart `npm run dev` (or rebuild) after editing. **Add a language:** copy `src/
 **Which glTF files can I import?** `.glb` and `.gltf` (with its `.bin` and textures). Meshopt works; Draco and KTX2 are rejected, and animated models aren't supported yet. Models are stored per browser, so clearing site data removes them.
 
 **Something looks broken or stale?** **Settings → General → Reset playground** offers a backup export first.
+
+## Progressive Web App
+
+Production builds ship a web app manifest and a service worker (`vite-plugin-pwa` / Workbox):
+
+- The service worker precaches the app shell (HTML/JS/CSS/icons). Large 3D packs under `public/assets/packs/` and `public/assets/characters/` are **not** precached; they use a bounded same-origin runtime cache (`StaleWhileRevalidate`) so updated GLBs do not stick forever.
+- Provider / LLM requests are never intercepted or cached. API keys never enter Cache Storage. The only optional cross-origin cache is Google Fonts.
+- Updates use `registerType: "prompt"`: the page does not reload until you choose Reload, so an open chat or map editor is not discarded without warning.
+
+**Limits the PWA does not remove**
+
+- Installing as a PWA does **not** fix background or hidden-tab suspension. A standalone window can be frozen the same way (often more aggressively on iOS).
+- On iOS, install is via the Share menu (“Add to Home Screen”). Safari may evict unused site storage, and backgrounding can suspend the app more aggressively than a desktop tab.
+- Offline covers the shell and saved local data only. Model calls still need the network (or a loopback provider on this device).
 
 ## Roadmap and known limitations
 

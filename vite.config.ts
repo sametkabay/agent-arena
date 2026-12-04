@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { VitePWA } from "vite-plugin-pwa";
 import { load as loadYaml } from "js-yaml";
 import fs from "node:fs";
 import path from "node:path";
@@ -109,7 +110,106 @@ export default defineConfig(({ command }) => {
 
   return {
     base,
-    plugins: [react(), yamlPlugin(), servePackAssets(base)],
+    plugins: [
+      react(),
+      yamlPlugin(),
+      servePackAssets(base),
+      VitePWA({
+        registerType: "prompt",
+        // App code registers via `virtual:pwa-register` so the update banner can prompt.
+        injectRegister: false,
+        strategies: "generateSW",
+        filename: "sw.js",
+        manifestFilename: "manifest.webmanifest",
+        includeAssets: [
+          "favicon.svg",
+          "icons/icon-192.png",
+          "icons/icon-512.png",
+          "icons/icon-maskable-512.png",
+          "icons/apple-touch-icon.png",
+        ],
+        manifest: {
+          name: "Agent Arena",
+          short_name: "Arena",
+          description:
+            "Open-source, browser-native multi-agent playground. Place LLM characters on a 3D map, watch them live, and chat — no backend.",
+          start_url: "./",
+          scope: "./",
+          display: "standalone",
+          background_color: "#f2ede4",
+          theme_color: "#7a9e7e",
+          icons: [
+            { src: "icons/icon-192.png", sizes: "192x192", type: "image/png" },
+            { src: "icons/icon-512.png", sizes: "512x512", type: "image/png" },
+            {
+              src: "icons/icon-maskable-512.png",
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "maskable",
+            },
+          ],
+        },
+        workbox: {
+          // Precache the app shell only. Packs / character GLBs (~12.6 MB) stay out of
+          // the install-time list and use a bounded same-origin runtime cache below.
+          cleanupOutdatedCaches: true,
+          // Take control of the first visit so an offline reload can serve the shell.
+          // Updates still wait for the prompt (`registerType: "prompt"`); skipWaiting stays off.
+          clientsClaim: true,
+          navigateFallback: "index.html",
+          // Include lazy chunks (js) so offline screens open. Raise the size ceiling so
+          // Workbox does not silently drop a large chunk from the precache.
+          maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+          globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2,webmanifest}"],
+          globIgnores: [
+            "**/assets/packs/**",
+            "**/assets/characters/**",
+            "**/*.{glb,gltf,bin}",
+          ],
+          // No runtime rules for provider / LLM hosts — never put API responses or keys
+          // in Cache Storage. Cross-origin cache is limited to Google Fonts (index.html).
+          runtimeCaching: [
+            {
+              urlPattern: ({ url, sameOrigin }) =>
+                sameOrigin &&
+                /\/assets\/(?:packs|characters)\//.test(url.pathname),
+              handler: "StaleWhileRevalidate",
+              options: {
+                cacheName: "arena-glb-runtime",
+                expiration: {
+                  maxEntries: 48,
+                  maxAgeSeconds: 7 * 24 * 60 * 60,
+                },
+                cacheableResponse: { statuses: [0, 200] },
+              },
+            },
+            {
+              urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+              handler: "StaleWhileRevalidate",
+              options: {
+                cacheName: "google-fonts-stylesheets",
+                expiration: { maxEntries: 4 },
+              },
+            },
+            {
+              urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+              handler: "CacheFirst",
+              options: {
+                cacheName: "google-fonts-webfonts",
+                expiration: {
+                  maxEntries: 16,
+                  maxAgeSeconds: 60 * 60 * 24 * 365,
+                },
+                cacheableResponse: { statuses: [0, 200] },
+              },
+            },
+          ],
+        },
+        devOptions: {
+          enabled: false,
+        },
+      }),
+    ],
     resolve: {
       alias: {
         "@": path.resolve(rootDir, "src"),

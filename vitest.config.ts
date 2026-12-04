@@ -27,6 +27,10 @@ export default defineConfig({
     alias: {
       "@": path.resolve(rootDir, "src"),
       "@data": path.resolve(rootDir, "data"),
+      "virtual:pwa-register": path.resolve(
+        rootDir,
+        "src/pwa/virtual-pwa-register-stub.ts",
+      ),
     },
   },
   test: {

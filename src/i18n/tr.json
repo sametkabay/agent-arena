@@ -112,7 +112,8 @@
       "noMatch": "Eşleşen ajan yok: {{names}}",
       "noAgents": "Modeli olan ajan yok.",
       "conversationWaiting": "Ajanlar bekliyor — sohbeti sürdürmek için bir şey yaz."
-    }
+    },
+    "aiCallOffline": "Çevrimdışısın. Model çağrıları ağ ister (sağlayıcı bu cihazda değilse)."
   },
   "settings": {
     "title": "Ayarlar",
@@ -894,5 +895,14 @@
     "tree_stylized": "Stilize ağaç",
     "wall_solid": "Duvar",
     "work_stool": "Çalışma taburesi"
+  },
+  "pwa": {
+    "offlineTitle": "Çevrimdışısın",
+    "offlineBody": "Uygulama kabuğu çalışmaya devam eder. Bu tarayıcıda kayıtlı haritalar, ayarlar ve sohbetler durur. Model çağrısı ağ ister; sağlayıcı bu cihazdaysa (ör. localhost'ta Ollama) gerekmez.",
+    "updateTitle": "Yeni sürüm hazır",
+    "updateBody": "Yeni derlemeyi kullanmak için yenile. Yenileyince eski önbellekler temizlenir.",
+    "updateBodyLive": "Yeni derlemeyi kullanmak için yenile. Yenilemek bu penceredeki açık sohbeti veya harita düzenleyiciyi kapatır.",
+    "updateReload": "Yenile",
+    "updateLater": "Sonra"
   }
 }

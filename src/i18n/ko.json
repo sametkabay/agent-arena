@@ -112,7 +112,8 @@
       "noMatch": "일치하는 에이전트 없음: {{names}}",
       "noAgents": "모델이 있는 에이전트가 아직 없습니다.",
       "conversationWaiting": "에이전트가 기다리는 중 — 대화를 이어가려면 무언가를 말하세요."
-    }
+    },
+    "aiCallOffline": "오프라인입니다. 모델 호출에는 네트워크가 필요합니다(이 기기의 제공자 제외)."
   },
   "settings": {
     "title": "설정",
@@ -894,5 +895,14 @@
     "tree_stylized": "양식화된 나무",
     "wall_solid": "벽",
     "work_stool": "작업용 스툴"
+  },
+  "pwa": {
+    "offlineTitle": "오프라인 상태입니다",
+    "offlineBody": "앱 셸은 계속 동작합니다. 이 브라우저에 저장된 지도·설정·채팅은 그대로 사용할 수 있습니다. 모델 호출에는 네트워크가 필요합니다(이 기기의 제공자, 예: localhost Ollama 제외).",
+    "updateTitle": "새 버전이 준비되었습니다",
+    "updateBody": "새 빌드를 쓰려면 새로고침하세요. 새로고침하면 이전 캐시가 지워집니다.",
+    "updateBodyLive": "새 빌드를 쓰려면 새로고침하세요. 새로고침하면 이 창에서 열린 채팅이나 맵 편집기가 닫힙니다.",
+    "updateReload": "새로고침",
+    "updateLater": "나중에"
   }
 }

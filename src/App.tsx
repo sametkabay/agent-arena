@@ -10,6 +10,7 @@ import { OnboardingOverlays } from "@/components/OnboardingOverlays";
 import { MapEditor } from "@/components/MapEditor";
 import { ArenaScene } from "@/components/scene/ArenaScene";
 import { Toast } from "@/components/ui/Toast";
+import { PwaNotices } from "@/pwa/PwaNotices";
 import { useArenaStore } from "@/store/arenaStore";
 import {
   ensureUserAssetsHydrated,
@@ -75,7 +76,13 @@ export default function App() {
   }, []);
 
   if (!userName) {
-    return <NameGate />;
+    return (
+      <>
+        <NameGate />
+        <PwaNotices />
+        {toast && <Toast message={toast} />}
+      </>
+    );
   }
 
   return (
@@ -102,6 +109,7 @@ export default function App() {
         </>
       )}
       <MapEditor />
+      <PwaNotices />
       {toast && <Toast message={toast} />}
     </div>
   );

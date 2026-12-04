@@ -4,6 +4,7 @@ import {
   resetAiErrorNoticeThrottleForTests,
   sanitizeAiErrorReason,
 } from "@/lib/ai/aiErrorNotice";
+import i18n from "@/i18n";
 import { sampleAgent, sampleModel } from "@/test/fixtures";
 import { useArenaStore } from "@/store/arenaStore";
 
@@ -112,5 +113,30 @@ describe("notifyAiCallFailed", () => {
     expect(msg).not.toContain("Bearer xyz");
     expect(msg).toContain("[redacted]");
     expect(showToast.mock.calls[0]![1]).toBe(8_000);
+  });
+
+  it("shows one offline toast and silences further failures until online again", () => {
+    const nav = globalThis.navigator ?? {};
+    if (!globalThis.navigator) {
+      Object.defineProperty(globalThis, "navigator", {
+        value: nav,
+        configurable: true,
+      });
+    }
+    const onlineDesc = Object.getOwnPropertyDescriptor(nav, "onLine");
+    Object.defineProperty(nav, "onLine", {
+      configurable: true,
+      get: () => false,
+    });
+    try {
+      const agent = sampleAgent({ displayName: "Explorer" });
+      notifyAiCallFailed(agent, sampleModel({ id: "m1" }), new Error("fail-1"));
+      notifyAiCallFailed(agent, sampleModel({ id: "m2" }), new Error("fail-2"));
+      expect(showToast).toHaveBeenCalledOnce();
+      expect(showToast.mock.calls[0]![0]).toBe(i18n.t("chat.aiCallOffline"));
+    } finally {
+      if (onlineDesc) Object.defineProperty(nav, "onLine", onlineDesc);
+      else Reflect.deleteProperty(nav, "onLine");
+    }
   });
 });

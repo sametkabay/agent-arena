@@ -5,10 +5,17 @@ import { useArenaStore } from "@/store/arenaStore";
 const THROTTLE_MS = 30_000;
 const TOAST_MS = 8_000;
 const lastToastAtByModelId = new Map<string, number>();
+/** One offline toast until the browser reports online again (idle chatter must not rain errors). */
+let offlineToastShown = false;
 
 /** Clear throttle state between unit tests. */
 export function resetAiErrorNoticeThrottleForTests(): void {
   lastToastAtByModelId.clear();
+  offlineToastShown = false;
+}
+
+function browserReportsOffline(): boolean {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
 }
 
 function isAbortError(error: unknown): boolean {
@@ -95,6 +102,16 @@ export function notifyAiCallFailed(
   error: unknown,
 ): void {
   if (isAbortError(error)) return;
+
+  if (browserReportsOffline()) {
+    if (offlineToastShown) return;
+    offlineToastShown = true;
+    useArenaStore
+      .getState()
+      .showToast(i18n.t("chat.aiCallOffline"), TOAST_MS);
+    return;
+  }
+  offlineToastShown = false;
 
   const now = Date.now();
   const last = lastToastAtByModelId.get(model.id) ?? 0;
