@@ -13,6 +13,8 @@
     "continue": "아레나 입장"
   },
   "hud": {
+    "star": "스타",
+    "starTitle": "GitHub에서 Agent Arena에 스타 주기",
     "agents": "에이전트",
     "models": "모델",
     "map": "맵",

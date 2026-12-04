@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useArenaStore } from "@/store/arenaStore";
 import { DayNightSwitch } from "@/components/ui/DayNightSwitch";
+import { GitHubStarLink } from "@/components/ui/GitHubStarLink";
 import { builtinDisplayText, getBuiltinMap } from "@/lib/maps";
 
 export function Hud() {
@@ -49,6 +50,7 @@ export function Hud() {
         </span>
       </div>
       <div className="hud__actions">
+        <GitHubStarLink />
         <DayNightSwitch mode={dayNight} onToggle={toggleDayNight} />
         <button
           type="button"

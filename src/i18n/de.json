@@ -13,6 +13,8 @@
     "continue": "Arena betreten"
   },
   "hud": {
+    "star": "Stern",
+    "starTitle": "Agent Arena auf GitHub mit Stern markieren",
     "agents": "Agenten",
     "models": "Modelle",
     "map": "Karte",

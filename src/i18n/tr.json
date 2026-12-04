@@ -13,6 +13,8 @@
     "continue": "Arenaya gir"
   },
   "hud": {
+    "star": "Yıldızla",
+    "starTitle": "Agent Arena'yı GitHub'da yıldızla",
     "agents": "Ajanlar",
     "models": "Modeller",
     "map": "Harita",

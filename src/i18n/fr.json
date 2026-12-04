@@ -13,6 +13,8 @@
     "continue": "Entrer dans l’arène"
   },
   "hud": {
+    "star": "Étoile",
+    "starTitle": "Ajoutez une étoile à Agent Arena sur GitHub",
     "agents": "Agents",
     "models": "Modèles",
     "map": "Carte",
