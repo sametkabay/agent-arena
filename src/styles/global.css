@@ -1429,28 +1429,10 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-/* Narrower HUD: star icon + count only; the name stays in aria-label/title. */
-@media (max-width: 1000px) {
-  .hud__star {
-    gap: 5px;
-    padding: 0 9px;
-  }
-  .hud__star-label {
-    display: none;
-  }
-}
-
-/* Small tablets: tighten the counters so the extra control does not wrap. */
-@media (min-width: 721px) and (max-width: 820px) {
-  .hud {
-    column-gap: 10px;
-  }
-  .hud__brand {
-    min-width: 0;
-  }
+/* Tablets: the counters repeat the side panels; drop them before the HUD wraps. */
+@media (min-width: 721px) and (max-width: 900px) {
   .hud__stats {
-    gap: 8px;
-    font-size: 0.8rem;
+    display: none;
   }
 }
 
@@ -3677,32 +3659,53 @@ body.is-chat-panel-dragging .chat-popup__resize {
   }
 }
 
-/* Phones: keep the brand and every HUD control on one row. */
-@media (max-width: 480px) {
+/* Phones: keep the brand, the full star label and every control on one row. */
+@media (max-width: 560px) {
   .hud {
-    column-gap: 8px;
-    padding-left: max(12px, env(safe-area-inset-left));
-    padding-right: max(12px, env(safe-area-inset-right));
+    column-gap: 6px;
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
   }
   .hud__title {
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .hud__actions {
-    gap: 6px;
+    gap: 4px;
   }
   .hud .hud__settings {
-    width: 36px;
+    width: 32px;
   }
-  .hud__star {
-    min-width: 36px;
-    justify-content: center;
+  .hud .hud__star {
+    min-width: 0;
+    gap: 3px;
+    padding: 0 7px;
+    font-size: 0.7rem;
+  }
+  .hud__star svg {
+    width: 11px;
+    height: 11px;
+  }
+  .hud__star-count {
+    padding-left: 4px;
   }
 }
 
+@media (max-width: 389px) {
+  .hud__title {
+    font-size: 0.8rem;
+  }
+  .hud__sub {
+    font-size: 0.68rem;
+  }
+}
+
+/* Too narrow for both: the star label stays whole, the brand gives way. */
 @media (max-width: 374px) {
-  .hud__star-count {
-    display: none;
+  .hud__brand {
+    visibility: hidden;
   }
 }
 

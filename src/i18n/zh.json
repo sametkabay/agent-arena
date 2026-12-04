@@ -13,8 +13,6 @@
     "continue": "进入竞技场"
   },
   "hud": {
-    "star": "加星",
-    "starTitle": "在 GitHub 上为 Agent Arena 加星",
     "agents": "智能体",
     "models": "模型",
     "map": "地图",

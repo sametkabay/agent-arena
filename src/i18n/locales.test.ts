@@ -9,8 +9,6 @@ const localeModules = import.meta.glob("./*.json", { eager: true, import: "defau
 const REQUIRED_KEYS = [
   "app.loading",
   "hud.help",
-  "hud.star",
-  "hud.starTitle",
   "agentList.emptyNoModel",
   "onboarding.title",
   "onboarding.intro",
@@ -279,7 +277,7 @@ function placeholders(value: string): string[] {
 
 describe("onboarding locale keys", () => {
   it("lists exactly the required keys", () => {
-    expect(REQUIRED_KEYS).toHaveLength(255);
+    expect(REQUIRED_KEYS).toHaveLength(253);
   });
 
   it("includes every configured language with matching placeholders", () => {

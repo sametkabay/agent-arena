@@ -8,9 +8,7 @@ const reply = (body: unknown, status = 200) =>
   vi.fn(async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch;
 
 const render = (count: number | null) =>
-  renderToStaticMarkup(
-    createElement(GitHubStarView, { count, label: "Star", title: "Star on GitHub" }),
-  );
+  renderToStaticMarkup(createElement(GitHubStarView, { count }));
 
 describe("GitHub star link", () => {
   it("renders a safe new-tab link to the repository with the count", () => {
@@ -18,13 +16,14 @@ describe("GitHub star link", () => {
     expect(html).toContain('href="https://github.com/sametkabay/agent-arena"');
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noopener noreferrer"');
+    expect(html).toContain("Star on GitHub");
     expect(html).toContain("1.2K");
   });
 
   it("keeps the invite and link when there is no count", () => {
     const html = render(null);
     expect(html).toContain('href="https://github.com/sametkabay/agent-arena"');
-    expect(html).toContain("Star");
+    expect(html).toContain("Star on GitHub");
     expect(html).not.toContain("hud__star-count");
   });
 

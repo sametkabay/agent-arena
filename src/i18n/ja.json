@@ -13,8 +13,6 @@
     "continue": "アリーナに入る"
   },
   "hud": {
-    "star": "スター",
-    "starTitle": "GitHubでAgent Arenaにスターを付ける",
     "agents": "エージェント",
     "models": "モデル",
     "map": "マップ",
