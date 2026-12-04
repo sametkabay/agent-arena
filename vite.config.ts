@@ -180,7 +180,8 @@ export default defineConfig(({ command }) => {
                   maxEntries: 48,
                   maxAgeSeconds: 7 * 24 * 60 * 60,
                 },
-                cacheableResponse: { statuses: [0, 200] },
+                // Opaque (status 0) responses must not fill the GLB cache.
+                cacheableResponse: { statuses: [200] },
               },
             },
             {

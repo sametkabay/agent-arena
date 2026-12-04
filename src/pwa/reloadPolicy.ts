@@ -26,11 +26,17 @@ export function decideApplyUpdate(
  * `register()` time. On a first visit that is false even after `clientsClaim`, so
  * vite-plugin-pwa's `onNeedReload` never fires. We listen ourselves and treat the
  * first claim separately from a later update taking control.
+ *
+ * Exception: if this tab already pressed Reload (e.g. Shift-Reload left the page
+ * without a controller, then skipWaiting claimed), honour that request — do not
+ * ignore the claim.
  */
 export function decideControllerChange(
   hadControllerBefore: boolean,
   reloadRequestedByThisTab: boolean,
 ): "ignore-first-claim" | "reload" | "prompt" {
-  if (!hadControllerBefore) return "ignore-first-claim";
+  if (!hadControllerBefore && !reloadRequestedByThisTab) {
+    return "ignore-first-claim";
+  }
   return decideControllingReload(reloadRequestedByThisTab);
 }

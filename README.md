@@ -259,7 +259,7 @@ Restart `npm run dev` (or rebuild) after editing. **Add a language:** copy `src/
 
 Production builds ship a web app manifest and a service worker (`vite-plugin-pwa` / Workbox):
 
-- The service worker precaches the app shell (HTML/JS/CSS/icons). Large 3D packs under `public/assets/packs/` and `public/assets/characters/` are **not** precached; they use a bounded same-origin runtime cache (`StaleWhileRevalidate`) so updated GLBs do not stick forever.
+- The service worker precaches the app shell (HTML/JS/CSS/icons). Large 3D packs under `public/assets/packs/` and `public/assets/characters/` are **not** precached; they use a bounded same-origin runtime cache (`StaleWhileRevalidate`, `maxEntries: 48`) so updated GLBs do not stick forever.
 - Provider / LLM requests are never intercepted or cached. API keys never enter Cache Storage. The only optional cross-origin cache is Google Fonts.
 - Updates use `registerType: "prompt"`: the page does not reload until you choose Reload, so an open chat or map editor is not discarded without warning.
 
@@ -268,6 +268,7 @@ Production builds ship a web app manifest and a service worker (`vite-plugin-pwa
 - Installing as a PWA does **not** fix background or hidden-tab suspension. A standalone window can be frozen the same way (often more aggressively on iOS).
 - On iOS, install is via the Share menu (“Add to Home Screen”). Safari may evict unused site storage, and backgrounding can suspend the app more aggressively than a desktop tab.
 - Offline covers the shell and saved local data only. Model calls still need the network (or a loopback provider on this device).
+- Offline does **not** guarantee every 3D model: there are on the order of ~193 pack/character GLBs, and the runtime cache keeps at most 48 entries, so a map may miss props until the network returns.
 
 ## Roadmap and known limitations
 

@@ -4,6 +4,7 @@ export function registerSW(_options?: {
   onNeedRefresh?: () => void;
   onNeedReload?: () => void;
   onOfflineReady?: () => void;
+  onRegisterError?: (error: Error) => void;
   onRegisteredSW?: (
     swUrl: string,
     registration: ServiceWorkerRegistration | undefined,
