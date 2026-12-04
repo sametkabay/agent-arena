@@ -74,34 +74,38 @@ export default function App() {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  if (!userName) {
-    return <NameGate />;
-  }
-
   return (
+    // Toast placement rules are scoped to `.app:has(...)`, so the wrapper
+    // must stay around the toast.
     <div className="app" data-day-night={dayNight}>
-      {/* Keep the arena WebGL context alive while the map editor is open —
-          remounting the Canvas each time caused "Context Lost" warnings. */}
-      <div
-        className={
-          "arena-layer" + (mapEditorOpen ? " arena-layer--dormant" : "")
-        }
-        aria-hidden={mapEditorOpen}
-      >
-        <ArenaScene dormant={mapEditorOpen} />
-      </div>
-      {!mapEditorOpen && (
+      {!userName ? (
+        <NameGate />
+      ) : (
         <>
-          <Hud />
-          <ArenaSidePanels />
-          <ChatPanel />
-          <FloatingChatLog />
-          <AgentChatterLoop />
-          <SettingsModal />
-          <OnboardingOverlays />
+          {/* Keep the arena WebGL context alive while the map editor is open —
+              remounting the Canvas each time caused "Context Lost" warnings. */}
+          <div
+            className={
+              "arena-layer" + (mapEditorOpen ? " arena-layer--dormant" : "")
+            }
+            aria-hidden={mapEditorOpen}
+          >
+            <ArenaScene dormant={mapEditorOpen} />
+          </div>
+          {!mapEditorOpen && (
+            <>
+              <Hud />
+              <ArenaSidePanels />
+              <ChatPanel />
+              <FloatingChatLog />
+              <AgentChatterLoop />
+              <SettingsModal />
+              <OnboardingOverlays />
+            </>
+          )}
+          <MapEditor />
         </>
       )}
-      <MapEditor />
       {toast && <Toast message={toast} />}
     </div>
   );

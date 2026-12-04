@@ -114,7 +114,8 @@
       "noMatch": "Nenhum agente corresponde: {{names}}",
       "noAgents": "Nenhum agente com modelo ainda.",
       "conversationWaiting": "Os agentes estão à espera — diga algo para continuar a conversa."
-    }
+    },
+    "aiCallOffline": "Você está offline. Chamadas ao modelo precisam de rede (salvo se o provedor rodar neste dispositivo)."
   },
   "settings": {
     "title": "Ajustes",
@@ -896,5 +897,16 @@
     "tree_stylized": "Árvore estilizada",
     "wall_solid": "Parede",
     "work_stool": "Banqueta de trabalho"
+  },
+  "pwa": {
+    "offlineTitle": "Você está offline",
+    "offlineBody": "O shell do app ainda funciona. Mapas, definições e chats guardados neste navegador continuam disponíveis. Uma chamada ao modelo precisa de rede, a menos que o provedor esteja neste dispositivo (por exemplo Ollama em localhost).",
+    "updateTitle": "Uma nova versão está pronta",
+    "updateBody": "Recarregue para usar a nova build. Caches antigos são limpos ao recarregar.",
+    "updateBodyLive": "Recarregue para usar a nova build. Recarregar fechará o chat ou o editor de mapa abertos nesta janela.",
+    "updateReload": "Recarregar",
+    "updateLater": "Mais tarde",
+    "offlineDismiss": "Dispensar",
+    "offlineShowDetail": "Detalhes"
   }
 }
