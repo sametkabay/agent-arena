@@ -130,7 +130,7 @@ All 10 UI languages cover the built-in library, zones, lights and map names. Age
 
 ## Architecture
 
-Agent Arena is a single-page Vite + React 19 app. The 3D scene is Three.js through React Three Fiber, state lives in Zustand, and the UI is translated with i18next. Nothing runs server-side: the only network traffic is static assets plus the LLM calls your browser makes.
+Agent Arena is a single-page Vite + React 19 app. The 3D scene is Three.js through React Three Fiber, state lives in Zustand, and the UI is translated with i18next. Nothing runs server-side: the only network traffic is static assets plus the LLM calls your browser makes and an unauthenticated request to the GitHub API for the repository star count.
 
 ```mermaid
 flowchart TB
