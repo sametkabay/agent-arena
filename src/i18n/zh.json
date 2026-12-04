@@ -112,7 +112,8 @@
       "noMatch": "没有匹配的智能体：{{names}}",
       "noAgents": "还没有已配置模型的智能体。",
       "conversationWaiting": "智能体在等待——说点什么继续对话。"
-    }
+    },
+    "aiCallOffline": "你处于离线状态。模型调用需要网络（除非提供方在本机运行）。"
   },
   "settings": {
     "title": "设置",
@@ -894,5 +895,16 @@
     "tree_stylized": "风格化的树",
     "wall_solid": "墙",
     "work_stool": "工作凳"
+  },
+  "pwa": {
+    "offlineTitle": "你处于离线状态",
+    "offlineBody": "应用外壳仍可使用。保存在此浏览器中的地图、设置和聊天仍然可用。模型调用需要网络，除非提供方在本机运行（例如 localhost 上的 Ollama）。",
+    "updateTitle": "新版本已就绪",
+    "updateBody": "重新加载以使用新构建。重新加载时会清除旧缓存。",
+    "updateBodyLive": "重新加载以使用新构建。重新加载会关闭此窗口中打开的聊天或地图编辑器。",
+    "updateReload": "重新加载",
+    "updateLater": "稍后",
+    "offlineDismiss": "关闭",
+    "offlineShowDetail": "详情"
   }
 }

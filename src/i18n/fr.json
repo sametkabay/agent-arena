@@ -112,7 +112,8 @@
       "noMatch": "Aucun agent correspondant : {{names}}",
       "noAgents": "Aucun agent avec un modèle pour l’instant.",
       "conversationWaiting": "Les agents attendent — dis quelque chose pour continuer la conversation."
-    }
+    },
+    "aiCallOffline": "Vous êtes hors ligne. Les appels au modèle nécessitent le réseau (sauf si le fournisseur tourne sur cet appareil)."
   },
   "settings": {
     "title": "Réglages",
@@ -894,5 +895,16 @@
     "tree_stylized": "Arbre stylisé",
     "wall_solid": "Mur",
     "work_stool": "Tabouret de travail"
+  },
+  "pwa": {
+    "offlineTitle": "Vous êtes hors ligne",
+    "offlineBody": "La coque de l'app fonctionne encore. Cartes, réglages et chats enregistrés dans ce navigateur restent disponibles. Un appel au modèle nécessite le réseau, sauf si le fournisseur tourne sur cet appareil (par ex. Ollama en localhost).",
+    "updateTitle": "Une nouvelle version est prête",
+    "updateBody": "Rechargez pour utiliser la nouvelle build. Les anciens caches sont effacés au rechargement.",
+    "updateBodyLive": "Rechargez pour utiliser la nouvelle build. Recharger fermera le chat ou l'éditeur de carte ouverts dans cette fenêtre.",
+    "updateReload": "Recharger",
+    "updateLater": "Plus tard",
+    "offlineDismiss": "Fermer",
+    "offlineShowDetail": "Détails"
   }
 }

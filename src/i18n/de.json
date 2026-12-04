@@ -112,7 +112,8 @@
       "noMatch": "Kein Agent gefunden: {{names}}",
       "noAgents": "Noch keine Agenten mit einem Modell.",
       "conversationWaiting": "Agenten warten — schreib etwas, um das Gespräch fortzusetzen."
-    }
+    },
+    "aiCallOffline": "Du bist offline. Modellaufrufe brauchen das Netz (außer der Anbieter läuft auf diesem Gerät)."
   },
   "settings": {
     "title": "Einstellungen",
@@ -894,5 +895,16 @@
     "tree_stylized": "Stilisierter Baum",
     "wall_solid": "Wand",
     "work_stool": "Arbeitshocker"
+  },
+  "pwa": {
+    "offlineTitle": "Du bist offline",
+    "offlineBody": "Die App-Hülle funktioniert weiter. In diesem Browser gespeicherte Karten, Einstellungen und Chats bleiben verfügbar. Ein Modellaufruf braucht das Netz, es sei denn, der Anbieter läuft auf diesem Gerät (z. B. Ollama auf localhost).",
+    "updateTitle": "Eine neue Version ist bereit",
+    "updateBody": "Neu laden, um den neuen Build zu nutzen. Alte Caches werden beim Neu laden geleert.",
+    "updateBodyLive": "Neu laden, um den neuen Build zu nutzen. Neu laden schließt den offenen Chat oder Karteneditor in diesem Fenster.",
+    "updateReload": "Neu laden",
+    "updateLater": "Später",
+    "offlineDismiss": "Schließen",
+    "offlineShowDetail": "Details"
   }
 }

@@ -3637,6 +3637,191 @@ body.is-chat-panel-dragging .chat-popup__resize {
   box-shadow: var(--shadow);
 }
 
+/* PWA offline / update notices — sit under the HUD, above the arena. */
+.pwa-notices {
+  position: absolute;
+  z-index: 360;
+  top: 4.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(36rem, calc(100vw - 1.5rem));
+  pointer-events: none;
+}
+
+.pwa-notice {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+
+.pwa-notice--offline {
+  border-color: rgba(166, 124, 82, 0.55);
+  background: color-mix(in srgb, var(--wood) 18%, var(--surface-raised));
+}
+
+.pwa-notice--update {
+  border-color: rgba(122, 158, 126, 0.55);
+  background: color-mix(in srgb, var(--sage) 16%, var(--surface-raised));
+}
+
+.pwa-notice__copy {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.pwa-notice__title {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.pwa-notice__body {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.pwa-notice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.pwa-notice__detail,
+.pwa-notice__dismiss {
+  appearance: none;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.pwa-notice__detail:hover,
+.pwa-notice__dismiss:hover {
+  background: var(--surface-soft-hover);
+}
+
+/* Desktop: full offline copy; "Details" is mobile-only. */
+.pwa-notice__detail {
+  display: none;
+}
+
+.pwa-update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.pwa-update-actions__reload,
+.pwa-update-actions__later {
+  appearance: none;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+}
+
+.pwa-update-actions__reload {
+  background: var(--sage);
+  border-color: var(--sage-dark);
+  color: var(--on-sage);
+}
+
+.pwa-update-actions__reload:hover {
+  background: var(--sage-dark);
+}
+
+.pwa-update-actions__later {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.pwa-update-actions__later:hover {
+  background: var(--surface-soft-hover);
+}
+
+@media (max-width: 720px) {
+  /*
+   * Leave the left Agents/Maps stack free (panels start ~12px / top 68px).
+   * Compact chip on the right under the HUD actions.
+   */
+  .pwa-notices {
+    top: 68px;
+    left: auto;
+    right: 12px;
+    transform: none;
+    bottom: auto;
+    width: min(13.5rem, calc(100vw - 196px));
+    max-width: calc(100vw - 196px);
+  }
+
+  .pwa-notice {
+    padding: 0.45rem 0.55rem;
+    gap: 0.35rem 0.45rem;
+    align-items: center;
+  }
+
+  .pwa-notice__copy {
+    flex: 1 1 auto;
+  }
+
+  .pwa-notice__title {
+    font-size: 0.78rem;
+  }
+
+  .pwa-notice--compact .pwa-notice__body {
+    display: none;
+  }
+
+  .pwa-notice--expanded .pwa-notice__body {
+    display: block;
+    font-size: 0.72rem;
+    margin-top: 0.2rem;
+  }
+
+  .pwa-notice__detail:not([hidden]) {
+    display: inline-flex;
+  }
+
+  .pwa-notice--update .pwa-notice__body {
+    display: none;
+  }
+
+  .pwa-update-actions__reload,
+  .pwa-update-actions__later,
+  .pwa-notice__detail,
+  .pwa-notice__dismiss {
+    font-size: 0.72rem;
+    padding: 0.28rem 0.55rem;
+  }
+}
+
 .map-editor__save-error {
   margin: 0;
   display: flex;

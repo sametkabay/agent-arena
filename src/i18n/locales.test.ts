@@ -161,6 +161,16 @@ const REQUIRED_KEYS = [
   "settings.general.reset.done",
   "chat.arena.conversationWaiting",
   "chat.aiCallFailed",
+  "chat.aiCallOffline",
+  "pwa.offlineTitle",
+  "pwa.offlineBody",
+  "pwa.updateTitle",
+  "pwa.updateBody",
+  "pwa.updateBodyLive",
+  "pwa.updateReload",
+  "pwa.updateLater",
+  "pwa.offlineDismiss",
+  "pwa.offlineShowDetail",
   "storage.quotaExceeded",
   "storage.unavailable",
   "storage.writeFailed",
@@ -277,7 +287,7 @@ function placeholders(value: string): string[] {
 
 describe("onboarding locale keys", () => {
   it("lists exactly the required keys", () => {
-    expect(REQUIRED_KEYS).toHaveLength(253);
+    expect(REQUIRED_KEYS).toHaveLength(263);
   });
 
   it("includes every configured language with matching placeholders", () => {
