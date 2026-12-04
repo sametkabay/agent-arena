@@ -114,7 +114,8 @@
       "noMatch": "No agent matched: {{names}}",
       "noAgents": "No agents with a model yet.",
       "conversationWaiting": "Agents are waiting — say something to keep the conversation going."
-    }
+    },
+    "aiCallOffline": "You're offline. Model calls need the network."
   },
   "settings": {
     "title": "Settings",
@@ -896,5 +897,16 @@
     "tree_stylized": "Stylized tree",
     "wall_solid": "Wall",
     "work_stool": "Work stool"
+  },
+  "pwa": {
+    "offlineTitle": "You are offline",
+    "offlineBody": "The app shell still works. Maps, settings and chats saved in this browser stay available. A model call needs the network, unless the provider is on this device (for example Ollama on localhost).",
+    "updateTitle": "A new version is ready",
+    "updateBody": "Reload to use the new build. Old caches are cleared when you reload.",
+    "updateBodyLive": "Reload to use the new build. Reloading will close the open chat or map editor in this window.",
+    "updateReload": "Reload",
+    "updateLater": "Later",
+    "offlineDismiss": "Dismiss",
+    "offlineShowDetail": "Details"
   }
 }

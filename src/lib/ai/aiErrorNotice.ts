@@ -1,14 +1,35 @@
 import i18n from "@/i18n";
 import type { AgentConfig, AiModelConfig } from "@/lib/types";
+import { isLoopbackModelBaseUrl } from "@/lib/ai/loopbackUrl";
 import { useArenaStore } from "@/store/arenaStore";
 
 const THROTTLE_MS = 30_000;
 const TOAST_MS = 8_000;
 const lastToastAtByModelId = new Map<string, number>();
+/** One offline toast until the browser reports online again (idle chatter must not rain errors). */
+let offlineToastShown = false;
+let onlineListenerAttached = false;
+
+function ensureOfflineToastResetsOnOnline(): void {
+  if (onlineListenerAttached) return;
+  if (typeof window === "undefined" || typeof window.addEventListener !== "function") {
+    return;
+  }
+  onlineListenerAttached = true;
+  window.addEventListener("online", () => {
+    offlineToastShown = false;
+  });
+}
 
 /** Clear throttle state between unit tests. */
 export function resetAiErrorNoticeThrottleForTests(): void {
   lastToastAtByModelId.clear();
+  offlineToastShown = false;
+  onlineListenerAttached = false;
+}
+
+function browserReportsOffline(): boolean {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
 }
 
 function isAbortError(error: unknown): boolean {
@@ -85,17 +106,11 @@ export function sanitizeAiErrorReason(error: unknown, maxLen = 120): string {
   return text;
 }
 
-/**
- * Visible toast when a provider call fails (not AbortError).
- * Throttled to at most one toast per model id per 30s.
- */
-export function notifyAiCallFailed(
+function showFailedToast(
   agent: Pick<AgentConfig, "displayName">,
   model: Pick<AiModelConfig, "id">,
   error: unknown,
 ): void {
-  if (isAbortError(error)) return;
-
   const now = Date.now();
   const last = lastToastAtByModelId.get(model.id) ?? 0;
   if (now - last < THROTTLE_MS) return;
@@ -107,4 +122,31 @@ export function notifyAiCallFailed(
     reason,
   });
   useArenaStore.getState().showToast(msg, TOAST_MS);
+}
+
+/**
+ * Visible toast when a provider call fails (not AbortError).
+ * Throttled to at most one toast per model id per 30s.
+ * Offline remote calls get a single dedicated toast until `online` fires;
+ * loopback models keep the normal failure path (they can still answer offline).
+ */
+export function notifyAiCallFailed(
+  agent: Pick<AgentConfig, "displayName">,
+  model: Pick<AiModelConfig, "id" | "baseUrl">,
+  error: unknown,
+): void {
+  ensureOfflineToastResetsOnOnline();
+  if (isAbortError(error)) return;
+
+  const offline = browserReportsOffline();
+  if (offline && !isLoopbackModelBaseUrl(model.baseUrl)) {
+    if (offlineToastShown) return;
+    offlineToastShown = true;
+    useArenaStore
+      .getState()
+      .showToast(i18n.t("chat.aiCallOffline"), TOAST_MS);
+    return;
+  }
+
+  showFailedToast(agent, model, error);
 }

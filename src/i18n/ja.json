@@ -114,7 +114,8 @@
       "noMatch": "一致するエージェントがありません：{{names}}",
       "noAgents": "モデルのあるエージェントがまだいません。",
       "conversationWaiting": "エージェントが待っています — 何か書いて会話を続けてください。"
-    }
+    },
+    "aiCallOffline": "オフラインです。モデル呼び出しにはネットワークが必要です。"
   },
   "settings": {
     "title": "設定",
@@ -896,5 +897,16 @@
     "tree_stylized": "様式化された木",
     "wall_solid": "壁",
     "work_stool": "作業用スツール"
+  },
+  "pwa": {
+    "offlineTitle": "オフラインです",
+    "offlineBody": "アプリのシェルは引き続き動作します。このブラウザに保存したマップ・設定・チャットはそのまま使えます。モデル呼び出しにはネットワークが必要です（この端末上のプロバイダー、例: localhost の Ollama を除く）。",
+    "updateTitle": "新しいバージョンの準備ができました",
+    "updateBody": "新しいビルドを使うには再読み込みしてください。再読み込みで古いキャッシュは消えます。",
+    "updateBodyLive": "新しいビルドを使うには再読み込みしてください。再読み込みすると、このウィンドウの開いているチャットやマップエディタが閉じます。",
+    "updateReload": "再読み込み",
+    "updateLater": "あとで",
+    "offlineDismiss": "閉じる",
+    "offlineShowDetail": "詳細"
   }
 }
