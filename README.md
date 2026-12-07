@@ -225,7 +225,7 @@ flowchart TD
 | [`agent-arena.yaml`](./agent-arena.yaml) | Defaults, storage keys, graphics, idle rate, conversation budget, provider defaults, dev port and proxies, languages |
 | [`prompts.yaml`](./prompts.yaml) | All prompt text: identity, language, the five chat modes, session block, temperament bands (`{{variable}}` placeholders) |
 | [`data/characters.yaml`](./data/characters.yaml) · [`data/roles.yaml`](./data/roles.yaml) | 13 character looks · 8 role presets |
-| [`data/maps/*.json`](./data/maps/) · [`data/map-presets.yaml`](./data/map-presets.yaml) | Built-in worlds (aamf v1) · the preset gallery |
+| [`data/maps/*.json`](./data/maps/) · [`data/map-presets.yaml`](./data/map-presets.yaml) | Built-in worlds ([aamf v1 format](./docs/aamf-v1.md)) · the preset gallery |
 | [`data/placeables.yaml`](./data/placeables.yaml) · [`data/floor-surfaces.yaml`](./data/floor-surfaces.yaml) | Curated props · ground looks |
 
 ```yaml
